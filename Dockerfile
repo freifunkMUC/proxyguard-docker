@@ -14,6 +14,8 @@ RUN cd proxyguard; CGO_ENABLED=0 make server
 
 FROM docker.io/alpine:3.24.4
 
+RUN apk upgrade --no-cache
+
 WORKDIR /usr/local/bin
 COPY --from=builder /usr/local/src/proxyguard/proxyguard-server /usr/local/bin/
 
