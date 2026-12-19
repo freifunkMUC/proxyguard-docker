@@ -1,4 +1,4 @@
-FROM docker.io/golang:1.27.4-alpine AS builder
+FROM docker.io/golang:1.27.5-alpine AS builder
 
 RUN apk add make
 
@@ -13,6 +13,8 @@ RUN cd proxyguard; CGO_ENABLED=0 make server
 
 
 FROM docker.io/alpine:3.24.4
+
+RUN apk upgrade --no-cache
 
 WORKDIR /usr/local/bin
 COPY --from=builder /usr/local/src/proxyguard/proxyguard-server /usr/local/bin/
