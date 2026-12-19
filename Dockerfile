@@ -24,4 +24,4 @@ ENV TO=127.0.0.1:51820
 ENV LISTEN_PORT=51821
 EXPOSE $LISTEN_PORT/tcp
 
-CMD proxyguard-server --listen [::]:$LISTEN_PORT --to $TO
+CMD ["/bin/sh", "-c", "exec proxyguard-server --listen \"[::]:$LISTEN_PORT\" --to \"$TO\""]
