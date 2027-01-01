@@ -46,8 +46,12 @@ jobs:
 
       - name: Get latest release info
         id: rel_info
+        env:
+          REPOSITORY: ${{ github.repository }}
         run: |
-          curl -fsSL -o /tmp/rel_info https://codeberg.org/api/v1/repos/eduVPN/proxyguard/releases/latest
+          curl -A "proxyguard-docker-ci/1.0 (+https://github.com/${REPOSITORY})" \
+            -fsSL -o /tmp/rel_info \
+            https://codeberg.org/api/v1/repos/eduVPN/proxyguard/releases/latest
           echo "PG_REL_TAG=$(jq -r .tag_name /tmp/rel_info)" >> "$GITHUB_OUTPUT"
           echo "SOURCE_DATE_EPOCH=$(git log -1 --pretty='%ct')" >> "$GITHUB_OUTPUT"
 
