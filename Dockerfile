@@ -20,7 +20,7 @@ RUN set -eu; file="proxyguard-${VERSION#v}.tar.xz"; \
 RUN cd proxyguard; CGO_ENABLED=0 make server
 
 
-FROM docker.io/alpine:3.24.4
+FROM docker.io/alpine:3.25.1
 
 RUN apk upgrade --no-cache
 
